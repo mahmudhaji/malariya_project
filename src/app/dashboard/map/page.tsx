@@ -13,8 +13,13 @@ export default function MapPage() {
   const [cases, setCases] = useState<MalariaCase[]>([]);
 
   useEffect(() => {
-    setCases(getCases());
-  }, []);
+  const loadCases = async () => {
+    const data = await getCases();
+    setCases(Array.isArray(data) ? data : []);
+  };
+
+  loadCases();
+}, []);
 
   const hasData = cases.length > 0;
 

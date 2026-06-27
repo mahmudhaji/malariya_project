@@ -59,9 +59,14 @@ export default function TreatmentRecordsPage() {
   const [isViewOpen, setIsViewOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
 
-  useEffect(() => {
-    setCases(getCases());
-  }, []);
+ useEffect(() => {
+  const loadCases = async () => {
+    const data = await getCases();
+    setCases(Array.isArray(data) ? data : []);
+  };
+
+  loadCases();
+}, []);
 
   const treatmentRecords = cases.filter(c => 
     c.testResult === 'Positive' &&

@@ -47,11 +47,14 @@ export default function TreatmentFormPage() {
   const [cases, setCases] = useState<MalariaCase[]>([]);
   const [selectedCase, setSelectedCase] = useState<MalariaCase | null>(null);
 
-  useEffect(() => {
-    // Fetch cases that are either Reported or already Under Treatment
-    const allCases = getCases();
-    setCases(allCases.filter(c => c.testResult === 'Positive'));
-  }, []);
+ useEffect(() => {
+  const loadCases = async () => {
+    const allCases = await getCases();
+    setCases(allCases.filter(c => c.testResult === "Positive"));
+  };
+
+  loadCases();
+}, []);
 
   const form = useForm<TreatmentFormValues>({
     resolver: zodResolver(treatmentSchema),
